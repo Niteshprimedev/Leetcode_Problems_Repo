@@ -1,31 +1,31 @@
 class Solution {
     public int maxArea(int[] height) {
         int containerWithMostWater = 0;
-        
-        int left = 0;
-        int right = height.length - 1;
 
-        int maxLeftBoundary = height[left];
-        int maxRightBoundary = height[right];
+        int leftP = 0;
+        int rightP = height.length - 1;
 
-        while(left < right){
-            maxLeftBoundary = Math.max(maxLeftBoundary, height[left]);
-            maxRightBoundary = Math.max(maxRightBoundary, height[right]);
+        int maxLeftBoundary = height[leftP];
+        int maxRightBoundary = height[rightP];
+
+        while(leftP < rightP){
+            maxLeftBoundary = Math.max(maxLeftBoundary, height[leftP]);
+            maxRightBoundary = Math.max(maxRightBoundary, height[rightP]);
 
             int minHeight = Math.min(maxLeftBoundary, maxRightBoundary);
-            int maxWidth = right - left;
+            int maxWidth = rightP - leftP;
 
             int newContainerWithMostWater = minHeight * maxWidth;
             containerWithMostWater = Math.max(containerWithMostWater, newContainerWithMostWater);
 
             if(maxLeftBoundary <= maxRightBoundary){
-                left += 1;
+                leftP += 1;
             }
             else{
-                right -= 1;
+                rightP -= 1;
             }
         }
-
+        
         return containerWithMostWater;
     }
 }
