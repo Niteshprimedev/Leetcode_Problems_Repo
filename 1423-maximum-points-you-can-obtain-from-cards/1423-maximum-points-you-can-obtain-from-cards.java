@@ -39,6 +39,14 @@ class Solution {
 
         // Solution:
 
+        // Dry Run:
+        // [1, 2, 3, 4, 5, 6, 1]
+        // k = 3
+        // total => 6
+        // 6 - 3 => 3 + 1 => 4
+        // 4 - 2 + 6 => 8
+        // 8 - 1 + 5 => 12
+
         int totalPoints = 0;
 
         int maxPoints = 0;
@@ -56,10 +64,14 @@ class Solution {
         // Maximum points from both strt & end and end window;
         for(int i = n - 1; i >= (n - k); i--){
             // remove from strt;
+            // round strt if checking from back;
+            // strt = strt >= 0 ? strt : n + strt;
             totalPoints -= cardPoints[strt--];
             totalPoints += cardPoints[i];
 
             maxPoints = Math.max(maxPoints, totalPoints);
+
+            // System.out.println(strt);
         }
 
         return maxPoints;
