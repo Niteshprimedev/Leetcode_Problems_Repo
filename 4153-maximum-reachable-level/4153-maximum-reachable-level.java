@@ -3,20 +3,20 @@ class Solution {
         while(t > 0){
             // Break Conditions;
             if(x == 100) break;
-            
+
             if(x < 70){
                 // Insufficient Time left;
                 if(t < fastRate) break;
 
-                x += 1;
                 t -= fastRate;
+                x += 1;
             }
             else{
                 // Insufficient Time left;
                 if(t < slowRate) break;
 
-                x += 1;
                 t -= slowRate;
+                x += 1;
             }
         }
 
